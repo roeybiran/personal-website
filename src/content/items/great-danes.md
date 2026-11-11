@@ -1,12 +1,12 @@
 ---
-kind: project
+type: web
 title: Great Danes
 date: 2021-07-21
 tagline: A digital archive of mid-century design masterpieces from Denmark (B. Design graduation project).
 media:
   type: video
   poster: ../item-media/great-danes-poster.jpg
-  video: ../item-media/great-danes.mp4
+  src: ../item-media/great-danes.mp4
 responsibilities:
   - Code
   - Design

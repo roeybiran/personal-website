@@ -1,17 +1,24 @@
 .card {
-  opacity: 1;
   position: relative;
-  transform: translateY(0);
-  animation:
-    card-appear-opacity var(--card-enter-opacity-duration) var(--ease-2) both,
-    card-appear-transform var(--card-enter-transform-duration) var(--ease-4)
-      both;
-  animation-delay: calc(sibling-index() * var(--card-enter-stagger));
+  display: grid;
+  grid-template-rows: var(--size-12) auto;
+  gap: var(--size-2);
+  align-content: start;
 }
 
-.card__inner,
-.card--interaction .card-inner,
-.card--icon {
+.card__caption {
+  display: grid;
+  gap: var(--size-1);
+  align-content: start;
+}
+
+.card__caption-title {
+  font-size: var(--font-size-1);
+  font-weight: var(--font-weight-5);
+  line-height: var(--font-lineheight-1);
+}
+
+.card__inner {
   block-size: 100%;
   overflow: clip;
   border: var(--border);
@@ -35,6 +42,8 @@
   content: "";
   position: absolute;
   inset: 0;
+  inset-block-end: auto;
+  block-size: var(--size-12);
   z-index: 0;
   pointer-events: none;
   border: var(--border-dashed);
@@ -60,80 +69,25 @@
   block-size: 100%;
 }
 
-.card__open-button {
+.card__trigger {
   position: absolute;
-  inset-block-end: var(--size-2);
-  inset-inline-end: var(--size-2);
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  inline-size: var(--size-6);
-  aspect-ratio: 1;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
   padding: 0;
-  border-radius: var(--radius-round);
+  border: 0;
+  border-radius: var(--card-radius);
+  background: transparent;
   cursor: pointer;
 }
 
-.card__open-button svg {
-  inline-size: var(--font-size-2);
+.card__trigger:focus-visible {
+  outline: var(--border-size-2) solid var(--text-primary);
+  outline-offset: var(--size-1);
 }
 
-[popover].card__popover {
-  position: fixed;
-  inset: auto;
-  position-area: block-end span-all;
-  margin: var(--size-1);
-  background: transparent;
-  opacity: 0;
-  overflow: visible;
-  scale: 0.96;
-  transform-origin: top center;
-  transition:
-    opacity 0.18s var(--ease-2),
-    scale 0.18s var(--ease-3);
-}
-
-[popover].card__popover:popover-open {
-  opacity: 1;
-  scale: 1;
-}
-
-@starting-style {
-  [popover].card__popover:popover-open {
-    opacity: 0;
-    scale: 0.96;
-  }
-}
-
-[popover].card__popover::backdrop {
-  background: transparent;
-}
-
-.card__popover-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  inline-size: max-content;
-  max-inline-size: min(var(--size-content-1), calc(100vi - (2 * var(--space))));
-  padding: var(--size-3);
-  border: var(--border);
-  border-radius: var(--card-radius);
-  background: var(--app-bg);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-4);
-}
-
-.card__popover-stack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--size-1);
-  padding: 0;
-  margin-block-start: var(--size-2);
-  list-style: none;
-}
-
-[data-js-card-active] .card__open-button {
+[data-js-card-active] .card__trigger {
   display: none;
 }
 
@@ -160,99 +114,6 @@
     min-block-size: 0;
     place-self: center;
   }
-}
-
-.card--icon {
-  grid-column: auto;
-  grid-row: auto;
-}
-
-.card--icon {
-  display: grid;
-  grid-template-rows: 1fr auto;
-}
-
-.card--icon .card__media {
-  block-size: auto;
-  min-block-size: 0;
-}
-
-.card--icon .card__surface {
-  place-items: center;
-  padding: var(--size-3);
-  background-color: var(--app-bg);
-  background-position:
-    0 0,
-    var(--size-3) var(--size-3);
-  background-size: var(--size-6) var(--size-6);
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      var(--app-bg-subtle) 25%,
-      transparent 25%,
-      transparent 75%,
-      var(--app-bg-subtle) 75%,
-      var(--app-bg-subtle)
-    ),
-    repeating-linear-gradient(
-      45deg,
-      var(--app-bg-subtle) 25%,
-      var(--app-bg) 25%,
-      var(--app-bg) 75%,
-      var(--app-bg-subtle) 75%,
-      var(--app-bg-subtle)
-    );
-}
-
-.card--icon .card__surface > :first-child {
-  block-size: auto;
-}
-
-.card__icon-variants {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--size-3), var(--size-7)));
-  place-items: center;
-  justify-content: center;
-  gap: var(--size-3);
-  inline-size: 100%;
-  max-inline-size: var(--size-content-1);
-  padding: 0;
-  list-style: none;
-}
-
-.card__icon-variant {
-  display: grid;
-  place-items: center;
-  inline-size: 100%;
-  aspect-ratio: 1;
-}
-
-.card--icon .card__image {
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  object-fit: contain;
-}
-
-.card__icon-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--size-2);
-  padding: var(--size-2) var(--size-3);
-  border-block-start: var(--border-dashed);
-  color: var(--text-secondary);
-  font-size: var(--font-size-0);
-}
-
-.card__icon-footer > p {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.card__icon-footer > :first-child {
-  color: var(--text-primary);
 }
 
 [data-js-card-active] .card__surface > :first-child {
@@ -282,14 +143,10 @@
 
 .card__image {
   object-fit: contain;
-  max-inline-size: var(--size-10);
 }
 
-:where(.card--app, .card--utility) .card__image {
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  object-fit: cover;
+.card__title {
+  font-size: var(--font-size-4);
 }
 
 .card__subtitle {
@@ -314,10 +171,6 @@
   gap: var(--size-1);
 }
 
-:where(.card--interaction) .card__date {
-  display: none;
-}
-
 .card__meta-entry--press {
   display: flex;
   flex-direction: column;
@@ -331,16 +184,4 @@
 
 .card__link {
   color: var(--text-secondary);
-}
-
-@keyframes card-appear-opacity {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes card-appear-transform {
-  from {
-    transform: translateY(var(--size-4));
-  }
 }

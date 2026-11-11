@@ -1,11 +1,11 @@
 ---
-kind: interaction
+type: interaction
 title: Skeletons
 date: 2024-12-01
 media:
   type: video
   poster: ../item-media/skeletons-poster.jpg
-  video: ../item-media/skeletons.mp4
+  src: ../item-media/skeletons.mp4
 responsibilities:
   - Code
 stack:

@@ -1,12 +1,12 @@
 ---
-kind: project
+type: game
 title: PotatO'Clock
 date: 2021-02-01
 tagline: Battle prolonged seating with the help of a friendly potato.
 media:
   type: video
   poster: ../item-media/potatoclock-poster.jpg
-  video: ../item-media/potatoclock.mp4
+  src: ../item-media/potatoclock.mp4
 responsibilities:
   - Code
   - Design
