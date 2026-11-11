@@ -118,7 +118,7 @@
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
   --border-subtle-alpha: var(--border-color-subtle-alpha) solid
     var(--border-width);
-  --card-radius: var(--radius-3);
+  --card-radius: var(--radius-2);
   --card-shadow: var(--shadow-2);
 
   --app-bg: var(--gray-1);

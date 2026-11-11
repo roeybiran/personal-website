@@ -1,11 +1,11 @@
 ---
-kind: interaction
+type: interaction
 title: Toast
 date: 2024-11-29
 media:
   type: video
   poster: ../item-media/toast-poster.jpg
-  video: ../item-media/toast.mp4
+  src: ../item-media/toast.mp4
 responsibilities:
   - Code
 stack:

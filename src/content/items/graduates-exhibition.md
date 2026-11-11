@@ -1,12 +1,12 @@
 ---
-kind: project
+type: web
 title: Graduates Exhibition
 date: 2021-08-10
 tagline: The official website of my school’s department graduation exhibition.
 media:
   type: video
   poster: ../item-media/graduates-exhibition-poster.jpg
-  video: ../item-media/graduates-exhibition.mp4
+  src: ../item-media/graduates-exhibition.mp4
 responsibilities:
   - Code
   - Design

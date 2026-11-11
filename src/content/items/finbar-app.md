@@ -1,10 +1,11 @@
 ---
-kind: app
+type: app
 title: Finbar
+date: 2022-12-05
 tagline: Supercharged Menu Bar Search
 media:
   type: image
-  image: ../item-media/finbar.png
+  src: ../item-media/finbar.png
 links:
   - label: Visit
     url: https://finbarapp.com

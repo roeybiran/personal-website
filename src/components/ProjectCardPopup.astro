@@ -105,14 +105,12 @@
 
     animateFlip(card, inner, () => {
       previousCard?.removeAttribute("data-js-card-active");
-      previousCard?.setAttribute("aria-expanded", "false");
       previousCard
         ?.querySelector("[data-js-card-trigger]")
         ?.setAttribute("aria-expanded", "false");
       activeCard = card;
       card.setAttribute("data-js-card-opened", "");
       card.setAttribute("data-js-card-active", "");
-      card.setAttribute("aria-expanded", "true");
       card
         .querySelector("[data-js-card-trigger]")
         ?.setAttribute("aria-expanded", "true");
@@ -134,7 +132,6 @@
       card.removeAttribute("data-js-card-active");
       card.removeAttribute("data-js-card-elevated");
       elevatedCardItem?.removeAttribute("data-js-card-item-elevated");
-      card.setAttribute("aria-expanded", "false");
       card
         .querySelector("[data-js-card-trigger]")
         ?.setAttribute("aria-expanded", "false");
@@ -150,7 +147,6 @@
       inner,
       () => {
         card.removeAttribute("data-js-card-active");
-        card.setAttribute("aria-expanded", "false");
         card
           .querySelector("[data-js-card-trigger]")
           ?.setAttribute("aria-expanded", "false");
