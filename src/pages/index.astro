@@ -84,7 +84,7 @@ const content: (
 
 <SiteLayout
   pageDescription={`${name}’s personal website`}
-  currentURL={Astro.request.url}
+  currentURL={Astro.url.href}
 >
   <h1 class="sr-only">{name}</h1>
   <div class="page-front__content">

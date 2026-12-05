@@ -8,10 +8,10 @@
     "preview": "astro preview",
     "lint": "npm run lint:js && npm run lint:css",
     "lint:css": "stylelint \"src/**/*.css\"",
-    "lint:js": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\""
+    "lint:js": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/vercel": "^10.0.4",
     "astro": "^6.1.8",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
@@ -30,7 +30,8 @@
     "stylelint-config-standard": "^40.0.0",
     "stylelint-plugin-use-baseline": "^1.4.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.2"
+    "typescript-eslint": "^8.58.2",
+    "wrangler": "^4.171.0"
   },
   "browserslist": [
     "extends browserslist-config-baseline"

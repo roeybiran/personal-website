@@ -7,7 +7,7 @@ import "../styles/pages/404.css";
 
 <SiteLayout
   pageDescription="Page not found."
-  currentURL={Astro.request.url}
+  currentURL={Astro.url.href}
 >
   <div class="page-404 | padded constrained">
     <h1 class="sr-only">404: Page not found</h1>
