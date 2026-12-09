@@ -9,7 +9,7 @@
     "lint": "npm run lint:js && npm run lint:css",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:js": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
-    "deploy": "cf deploy"
+    "deploy": "astro build && cf deploy ./dist"
   },
   "dependencies": {
     "astro": "^7.4.14",
