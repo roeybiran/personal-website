@@ -9,10 +9,10 @@
     "lint": "npm run lint:js && npm run lint:css",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:js": "eslint \"*.{js,mjs,cjs,ts,mts,cts}\" \"src/**/*.{astro,js,mjs,cjs,ts,mts,cts}\"",
-    "deploy": "astro build && cf deploy ./dist"
+    "deploy": "cf deploy"
   },
   "dependencies": {
-    "astro": "^6.1.8",
+    "astro": "^7.4.14",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
     "open-props": "^1.7.23"

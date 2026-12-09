@@ -1,7 +1,7 @@
 import { defineConfig } from "cf/config";
 
-// Assets-only Worker: `astro build` writes the static site to ./dist, and
-// `cf deploy ./dist` uploads it with these settings.
+// Assets-only Worker: `cf build` and `cf deploy` run `astro build` and upload its static
+// output with these settings.
 export default defineConfig({
 	worker: {
 		name: "personal-website",
