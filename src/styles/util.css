@@ -195,15 +195,15 @@ img[loading="lazy"]:not(.image-skeleton--loaded) {
 }
 
 .prose :where(h1) {
-  font-size: var(--font-size-4);
+  font-size: var(--type-title);
 }
 
 .prose :where(h2) {
-  font-size: var(--font-size-5);
+  font-size: var(--type-heading);
 }
 
 .prose :where(h3) {
-  font-size: var(--font-size-3);
+  font-size: var(--type-body);
 }
 
 .prose table {
@@ -335,4 +335,69 @@ img[loading="lazy"]:not(.image-skeleton--loaded) {
 
 .padded {
   padding: var(--space);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagger > :not(.stagger) {
+    animation: stagger-enter
+      calc(var(--duration-gentle-2) + var(--duration-moderate-1))
+      var(--ease-out-3) backwards;
+    animation-delay: calc(
+      (var(--stagger-offset, 0) + var(--stagger-index, 1) - 1) * 40ms
+    );
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .stagger > :not(.stagger) {
+      animation-delay: calc(
+        (var(--stagger-offset, 0) + sibling-index() - 1) * 40ms
+      );
+    }
+  }
+}
+
+@supports not (animation-delay: calc(sibling-index() * 1ms)) {
+  .stagger > :nth-child(1) { --stagger-index: 1; }
+  .stagger > :nth-child(2) { --stagger-index: 2; }
+  .stagger > :nth-child(3) { --stagger-index: 3; }
+  .stagger > :nth-child(4) { --stagger-index: 4; }
+  .stagger > :nth-child(5) { --stagger-index: 5; }
+  .stagger > :nth-child(6) { --stagger-index: 6; }
+  .stagger > :nth-child(7) { --stagger-index: 7; }
+  .stagger > :nth-child(8) { --stagger-index: 8; }
+  .stagger > :nth-child(9) { --stagger-index: 9; }
+  .stagger > :nth-child(10) { --stagger-index: 10; }
+  .stagger > :nth-child(11) { --stagger-index: 11; }
+  .stagger > :nth-child(12) { --stagger-index: 12; }
+  .stagger > :nth-child(13) { --stagger-index: 13; }
+  .stagger > :nth-child(14) { --stagger-index: 14; }
+  .stagger > :nth-child(15) { --stagger-index: 15; }
+  .stagger > :nth-child(16) { --stagger-index: 16; }
+  .stagger > :nth-child(17) { --stagger-index: 17; }
+  .stagger > :nth-child(18) { --stagger-index: 18; }
+  .stagger > :nth-child(19) { --stagger-index: 19; }
+  .stagger > :nth-child(20) { --stagger-index: 20; }
+  .stagger > :nth-child(21) { --stagger-index: 21; }
+  .stagger > :nth-child(22) { --stagger-index: 22; }
+  .stagger > :nth-child(23) { --stagger-index: 23; }
+  .stagger > :nth-child(24) { --stagger-index: 24; }
+  .stagger > :nth-child(n + 25) { --stagger-index: 24; }
+}
+
+:root:active-view-transition:not([data-title-morph]) .stagger > :not(.stagger),
+:root[data-entering] .stagger > :not(.stagger) {
+  animation-play-state: paused;
+}
+
+[data-title-morph] .work__title,
+.stagger > [data-title-morph] {
+  animation: none;
+}
+
+@keyframes stagger-enter {
+  from {
+    opacity: 0;
+    filter: blur(var(--size-2));
+    translate: 0 var(--size-2);
+  }
 }

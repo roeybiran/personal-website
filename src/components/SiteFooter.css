@@ -7,3 +7,23 @@
   --cluster-space: var(--size-2);
   list-style: none;
 }
+
+.site-footer__link {
+  display: grid;
+  padding: var(--size-1);
+  color: var(--text-secondary);
+  transition: color var(--duration-quick-2) var(--ease-2);
+
+  &:visited {
+    color: var(--text-secondary);
+  }
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  svg {
+    inline-size: var(--size-3);
+    block-size: var(--size-3);
+  }
+}

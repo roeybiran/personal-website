@@ -16,7 +16,7 @@ stack:
   - TypeScript
 links:
   - label: Visit
-    url: https://hitviscom-graduates-2021.vercel.app
+    url: https://hitviscom-graduates-2021.roeybiran.com
     kind: site
   - label: GitHub
     url: https://github.com/roeybiran/hitviscom-graduates-2021

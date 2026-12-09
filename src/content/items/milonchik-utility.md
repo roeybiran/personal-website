@@ -6,7 +6,7 @@ date: 2020-10-06
 status: discontinued
 media:
   type: image
-  src: ../item-media/milonchik.png
+  src: ../item-media/milonchik-window.png
 links:
   - label: GitHub
     url: https://github.com/roeybiran/Milonchik

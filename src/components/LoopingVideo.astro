@@ -1,0 +1,106 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import "./LoopingVideo.css";
+
+export interface Props {
+  src: string;
+  poster: ImageMetadata;
+  lazy?: boolean;
+  class?: string;
+}
+
+const { src, poster, lazy = false, class: className } = Astro.props;
+const posterImage = await getImage({ src: poster, width: 1440, format: "webp" });
+---
+
+<looping-video class="looping-video">
+  <video
+    class={className}
+    src={src}
+    poster={posterImage.src}
+    width={poster.width}
+    height={poster.height}
+    preload="none"
+    loading={lazy ? "lazy" : undefined}
+    muted
+    loop
+    playsinline
+  ></video>
+  <button class="looping-video__toggle" type="button">
+    <svg class="looping-video__play" viewBox="0 0 15 15" aria-hidden="true">
+      <path d="M4 2.5v10l8.5-5z" fill="currentColor" />
+    </svg>
+    <svg class="looping-video__pause" viewBox="0 0 15 15" aria-hidden="true">
+      <path d="M4 2.5h2.5v10H4zM8.5 2.5H11v10H8.5z" fill="currentColor" />
+    </svg>
+    <span class="looping-video__label | sr-only">Play</span>
+  </button>
+</looping-video>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  class LoopingVideo extends HTMLElement {
+    #label!: HTMLElement;
+    #visible = false;
+    #userPaused = false;
+    #observer?: IntersectionObserver;
+
+    get #video() {
+      return this.querySelector("video")!;
+    }
+
+    connectedCallback() {
+      this.#label = this.querySelector(".looping-video__label")!;
+
+      this.querySelector("button")!.addEventListener("click", () => {
+        if (this.#video.paused) {
+          this.#userPaused = false;
+          this.#play();
+        } else {
+          this.#userPaused = true;
+          this.#video.pause();
+        }
+      });
+
+      for (const type of ["play", "pause"]) {
+        this.addEventListener(type, () => this.#sync(), { capture: true });
+      }
+
+      this.#observer = new IntersectionObserver(([entry]) => {
+        this.#visible = entry.isIntersecting;
+        this.#update();
+      });
+      this.#observer.observe(this);
+      reducedMotion.addEventListener("change", this.#update);
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+      reducedMotion.removeEventListener("change", this.#update);
+    }
+
+    #update = () => {
+      if (this.#visible && !this.#userPaused && !reducedMotion.matches) {
+        this.#play();
+      } else {
+        this.#video.pause();
+      }
+    };
+
+    #play() {
+      this.#video.play().catch(() => {});
+    }
+
+    #sync() {
+      const playing = !this.#video.paused;
+      this.toggleAttribute("data-playing", playing);
+      this.#label.textContent = playing ? "Pause" : "Play";
+    }
+  }
+
+  if (!customElements.get("looping-video")) {
+    customElements.define("looping-video", LoopingVideo);
+  }
+</script>

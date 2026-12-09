@@ -1,165 +1,83 @@
 ---
 import type { ItemData } from "../types/content";
-import { getImage, Image } from "astro:assets";
-import GitHubButton from "./GitHubButton.astro";
-import ExternalLinkIcon from "../assets/external-link.svg";
+import { Image } from "astro:assets";
+import LoopingVideo from "./LoopingVideo.astro";
 import "./ProjectCard.css";
 
 export interface Props {
   id: string;
   data: ItemData;
+  href?: string;
+  lazy?: boolean;
 }
 
-const { id, data } = Astro.props;
-const { title, type, tagline, date, status, media, stack, press, links } = data;
+const { id, data, href, lazy = false } = Astro.props;
+const { title, type, date, media } = data;
 
-const hasMeta = stack.length > 0 || press.length > 0;
-const isoDate = date.toISOString();
+const titleEndLength = Math.min(5, Math.floor(title.length / 2));
+const titleStart = title.slice(0, title.length - titleEndLength);
+const titleEnd = title.slice(title.length - titleEndLength);
 const dateString = date.toLocaleDateString("en-US", {
   month: "short",
   year: "numeric",
   timeZone: "UTC",
 });
-const badgeLabel = status === "discontinued" ? "Discontinued" : undefined;
-const badgeTone = status === "discontinued" ? "yellow" : "gray";
 const videos = import.meta.glob<string>("../content/item-media/*.mp4", {
   eager: true,
   import: "default",
   query: "?url",
 });
-const poster = media.type === "video"
-  ? await getImage({
-      src: media.poster,
-      width: 1440,
-      format: "webp",
-    })
-  : undefined;
-const videoSrc = media.type === "video"
-  ? videos[media.src.replace("../", "../content/")]
-  : undefined;
+const videoSrc =
+  media.type === "video"
+    ? videos[media.src.replace("../", "../content/")]
+    : undefined;
 
 if (media.type === "video" && !videoSrc) {
   throw new Error(`Missing video asset for ${title}: ${media.src}`);
 }
 ---
 
-<article
-  id={id}
-  class="card | cardlike"
-  data-type={type}
-  aria-label={title}
-  data-js-card
->
-  <button
-    type="button"
-    class="card__trigger"
-    data-js-card-trigger
-    aria-expanded="false"
-  >
-    <span class="sr-only">Open {title}</span>
-  </button>
-  <div
-    class="card__inner"
-    data-js-card-inner
-    tabindex="-1"
-  >
-    <div class="card__media">
-      <div class="card__surface" data-card-surface>
-        {
-          media.type === "video" && (
-            <video
-              class="card__video"
-              src={videoSrc}
-              poster={poster?.src}
-              loop
-              autoplay
-              muted
-              playsinline
-            />
-          )
-        }
-
-        {media.type === "image" && (
-          <Image
-            class="card__image"
-            src={media.src}
-            alt={title}
-            loading="lazy"
-          />
-        )}
-      </div>
-    </div>
-
-    <div class="card__details">
-      <header class="card__header">
-        <h3 class="card__title">{title}</h3>
-        <time class="card__date" datetime={isoDate}>
-          {dateString}
-        </time>
-        {
-          badgeLabel && (
-            <p
-              class={`card__status | badge text-xs uppercased theme-${badgeTone}`}
-            >
-              {badgeLabel}
-            </p>
-          )
-        }
-        {tagline && <p class="card__subtitle">{tagline}</p>}
-      </header>
-
-      {
-        hasMeta && (
-          <dl class="card__meta | stack-s">
-            {stack.length > 0 && (
-              <div class="card__meta-entry card__meta-entry--tools">
-                <dt>Tools</dt>
-                <div class="card__tools-list | reel">
-                  {stack.map((tech) => (
-                    <dd class="card__badge | badge text-sm theme-plum">{tech}</dd>
-                  ))}
-                </div>
-              </div>
-            )}
-            {press.length > 0 && (
-              <div class="card__meta-entry card__meta-entry--press">
-                <dt>Press</dt>
-                {press.map(({ label, url }) => (
-                  <dd>
-                    <a target="_blank" class="card__link" href={url}>
-                      {label}
-                    </a>
-                  </dd>
-                ))}
-              </div>
-            )}
-          </dl>
-        )
-      }
-
-      {
-        links.length > 0 && (
-          <dl class="card__links | stack-s">
-            <dt class="sr-only">Links</dt>
-            {links.map(({ label, url, kind }) => (
-              <dd>
-                {kind === "github" ? (
-                  <GitHubButton url={url} />
-                ) : (
-                  <a class="button button--image" target="_blank" href={url}>
-                    {label}
-                    <ExternalLinkIcon />
-                  </a>
-                )}
-              </dd>
-            ))}
-          </dl>
-        )
-      }
-    </div>
+<article id={id} class="card" data-type={type} aria-label={title}>
+  {href && (
+    <a class="card__link" href={href}>
+      <span class="sr-only">Read about {title}</span>
+    </a>
+  )}
+  <div class="card__media">
+    {media.type === "video" && (
+      <LoopingVideo
+        class="card__video"
+        src={videoSrc!}
+        poster={media.poster}
+        lazy={lazy}
+      />
+    )}
+    {media.type === "image" && (
+      <Image
+        class="card__image"
+        src={media.src}
+        alt={title}
+        loading={lazy ? "lazy" : undefined}
+      />
+    )}
   </div>
   <footer class="card__caption">
-    <h3 class="card__caption-title">{title}</h3>
-    <time class="card__date" datetime={isoDate}>{dateString}</time>
+    <h3 class="card__caption-title">
+      <span class="card__caption-title-start"><span>{titleStart}</span></span>
+      <span class="card__caption-title-end">{titleEnd}</span>
+    </h3>
+    <time class="card__date" datetime={date.toISOString()}>{dateString}</time>
   </footer>
 </article>
+
+<script>
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      target.classList.toggle("is-truncated", target.scrollWidth > target.clientWidth);
+    }
+  });
+
+  for (const start of document.querySelectorAll(".card__caption-title-start")) {
+    observer.observe(start);
+  }
+</script>

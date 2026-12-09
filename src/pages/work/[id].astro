@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import LoopingVideo from "../../components/LoopingVideo.astro";
+import SiteLayout from "../../layouts/Layout.astro";
+import ChevronLeftIcon from "../../assets/chevron-left.svg";
+import ExternalLinkIcon from "../../assets/external-link.svg";
+import { hasProjectPage } from "../../utils/projectPage";
+import "../../styles/pages/work.css";
+
+export const getStaticPaths = (async () => {
+  const items = await getCollection("items", hasProjectPage);
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, tagline, date, media, stack, links, press } = entry.data;
+
+const dateString = date.toLocaleDateString("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const videos = import.meta.glob<string>("../../content/item-media/*.mp4", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const videoSrc =
+  media.type === "video"
+    ? videos[media.src.replace("../", "../../content/")]
+    : undefined;
+
+if (media.type === "video" && !videoSrc) {
+  throw new Error(`Missing video asset for ${title}: ${media.src}`);
+}
+---
+
+<SiteLayout
+  pageDescription={tagline ?? title}
+  currentURL={Astro.url.href}
+>
+  <article class="work | constrained padded stagger">
+    <div class="work__main | stagger">
+    <header class="work__header | stagger">
+      <a class="work__back | text-secondary" href="/">
+        <ChevronLeftIcon aria-hidden="true" />
+        Work
+      </a>
+      <div class="work__intro | stack-s stagger">
+        <h1 class="work__title">{title}</h1>
+        <time class="work__date | text-secondary" datetime={date.toISOString()}>
+          {dateString}
+        </time>
+        {tagline && <p class="work__tagline">{tagline}</p>}
+      </div>
+      {stack.length > 0 && (
+        <section class="work__group work__group--tools | stagger">
+          <h2 class="work__label | text-secondary">Tools</h2>
+          <ul class="work__list" role="list">
+            {stack.map((tech) => <li>{tech}</li>)}
+          </ul>
+        </section>
+      )}
+      {links.length > 0 && (
+        <section class="work__group work__group--links | stagger">
+          <h2 class="work__label | text-secondary">Links</h2>
+          <ul class="work__list" role="list">
+            {links.map(({ label, url, kind }) => (
+              <li>
+                <a class="work__external" target="_blank" href={url}>
+                  {kind === "github" ? "GitHub" : label}
+                  <ExternalLinkIcon aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {press.length > 0 && (
+        <section class="work__group work__group--press | stagger">
+          <h2 class="work__label | text-secondary">Press</h2>
+          <ul class="work__list" role="list">
+            {press.map(({ label, url }) => (
+              <li>
+                <a class="work__external" target="_blank" href={url}>
+                  {label}
+                  <ExternalLinkIcon aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </header>
+
+    <div class="work__body | prose stagger">
+        <Content />
+      </div>
+    </div>
+
+    <div class="work__media">
+      {media.type === "video" && (
+        <LoopingVideo src={videoSrc!} poster={media.poster} lazy />
+      )}
+      {media.type === "image" && (
+        <Image src={media.src} alt={title} loading="lazy" />
+      )}
+    </div>
+  </article>
+</SiteLayout>

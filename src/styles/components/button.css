@@ -19,7 +19,7 @@
 }
 
 .button-s {
-  font-size: var(--font-size-0);
+  font-size: var(--type-small);
   padding: var(--size-1) var(--size-2);
 }
 

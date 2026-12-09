@@ -1,25 +1,28 @@
 ---
+import XIcon from "../assets/x-logo.svg";
+import GitHubIcon from "../assets/github-logo.svg";
+import LinkedInIcon from "../assets/linkedin-logo.svg";
 import "./SiteFooter.css";
 
 const year = new Date().getFullYear();
+const links = [
+  { label: "X", href: "https://x.com/roeybiran", Icon: XIcon },
+  { label: "GitHub", href: "https://github.com/roeybiran", Icon: GitHubIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/roeybiran/", Icon: LinkedInIcon },
+];
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner | constrained | center intrinsic text">
     <small class="site-footer__copyright">Roey Biran © {year}</small>
     <ul class="site-footer__links | cluster">
-      <li class="site-footer__link">
-        <a href="https://x.com/roeybiran">X</a>
-      </li>
-      <li class="site-footer__link">
-        <a href="https://github.com/roeybiran">GitHub</a>
-      </li>
-      <li class="site-footer__link">
-        <a href="https://www.linkedin.com/in/roeybiran/">LinkedIn</a>
-      </li>
+      {links.map(({ label, href, Icon }) => (
+        <li>
+          <a class="site-footer__link" href={href} aria-label={label}>
+            <Icon aria-hidden="true" />
+          </a>
+        </li>
+      ))}
     </ul>
-    <small class="site-footer__source-code-link">
-      <a href="https://github.com/roeybiran/personal-website">Source</a>
-    </small>
   </div>
 </footer>

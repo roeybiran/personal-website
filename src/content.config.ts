@@ -1,12 +1,15 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { smartypantsu } from "smartypants";
 
 const stack = z.array(
   z.enum([
     "Airtable",
     "AppKit",
+    "Astro",
     "C#",
+    "Cloudflare Workers",
     "Core Animation",
     "Core Graphics",
     "CSS",
@@ -32,14 +35,15 @@ const responsibilities = z.array(z.enum(["Art", "Code", "Design"]));
 const itemStatus = z.enum(["active", "discontinued", "archived"]);
 const linkKind = z.enum(["site", "github", "download", "article"]);
 const text = z.string().trim().min(1);
+const prose = text.transform((value) => smartypantsu(value));
 const link = z.strictObject({
-  label: text,
+  label: prose,
   url: z.url(),
   kind: linkKind,
 });
 const metadata = z.strictObject({
-  title: text,
-  tagline: text.optional(),
+  title: prose,
+  tagline: prose.optional(),
   date: z.date(),
   status: itemStatus.default("active"),
   stack: stack.default([]),

@@ -1,19 +1,11 @@
 .site-header {
-  position: relative;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  view-transition-name: site-header;
   padding-block: var(--space);
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: var(--border-width);
-  background: var(--border-color);
-  pointer-events: none;
-  opacity: 0;
-  animation: site-header-divider-enter 0.7s var(--ease-3) both;
-  animation-delay: 260ms;
+  border-block-end: var(--border);
+  background: var(--app-bg);
 }
 
 .site-header__inner {
@@ -40,28 +32,4 @@
 .site-header__name,
 .site-header__subtitle {
   display: block;
-  opacity: 0;
-  transform: translateY(var(--size-2));
-  animation: site-header-enter 0.7s var(--ease-3) both;
-}
-
-.site-header__name {
-  animation-delay: 90ms;
-}
-
-.site-header__subtitle {
-  animation-delay: 180ms;
-}
-
-@keyframes site-header-enter {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes site-header-divider-enter {
-  to {
-    opacity: 1;
-  }
 }

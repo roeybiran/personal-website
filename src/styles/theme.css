@@ -109,6 +109,12 @@
 
   --sand-3a: hsl(var(--sand-3-hsl) / 60%);
 
+  --type-small: var(--font-size-0);
+  --type-body: var(--font-size-1);
+  --type-heading: var(--font-size-3);
+  --type-title: var(--font-size-4);
+  --type-display: var(--font-size-6);
+
   --space: var(--size-3);
   --space-xl: var(--size-6);
   --bold: var(--font-weight-7);
@@ -118,7 +124,7 @@
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
   --border-subtle-alpha: var(--border-color-subtle-alpha) solid
     var(--border-width);
-  --card-radius: var(--radius-2);
+  --card-radius: var(--radius-1);
   --card-shadow: var(--shadow-2);
 
   --app-bg: var(--gray-1);
@@ -166,7 +172,7 @@ p {
 }
 
 kbd {
-  font-size: var(--font-size-0);
+  font-size: var(--type-small);
   border: var(--border);
   padding: var(--size-1);
   border-radius: var(--radius-2);
@@ -183,15 +189,11 @@ kbd {
 }
 
 .text-reg {
-  font-size: var(--font-size-1);
+  font-size: var(--type-body);
 }
 
 .text-sm {
-  font-size: var(--font-size-0);
-}
-
-.text-xs {
-  font-size: var(--font-size-00);
+  font-size: var(--type-small);
 }
 
 .badge {

@@ -46,4 +46,64 @@ const ogImageUrl = new URL(
   <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="generator" content={Astro.generator} />
+
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+
+      if ("onpagereveal" in window) {
+        root.dataset.entering = "";
+        addEventListener("pagereveal", () => delete root.dataset.entering, { once: true });
+      }
+
+      const NAME = "work-title";
+      const isWork = (url) => new URL(url).pathname.startsWith("/work/");
+      const cardTitle = (url) => {
+        const { pathname } = new URL(url);
+        const link = [...document.querySelectorAll("a.card__link[href]")].find(
+          (a) => new URL(a.href).pathname === pathname,
+        );
+        return link?.closest(".card")?.querySelector(".card__caption-title");
+      };
+      const nameUntilDone = (el, transition) => {
+        el.style.viewTransitionName = NAME;
+        transition.finished.finally(() => (el.style.viewTransitionName = ""));
+      };
+
+      addEventListener("pageswap", (event) => {
+        const to = event.activation?.entry?.url;
+        if (!event.viewTransition || !to || isWork(location.href) || !isWork(to)) return;
+        const title = cardTitle(to);
+        if (title) nameUntilDone(title, event.viewTransition);
+      });
+
+      addEventListener("pagereveal", (event) => {
+        const activation = window.navigation?.activation;
+        const from = activation?.from?.url;
+        if (!event.viewTransition || !from || isWork(from) === isWork(location.href)) return;
+        if (isWork(location.href)) {
+          root.dataset.titleMorph = "";
+          return;
+        }
+        const title = cardTitle(from);
+        if (!title) return;
+        title.closest(".projects-grid__item")?.setAttribute("data-title-morph", "");
+        nameUntilDone(title, event.viewTransition);
+        if (activation.navigationType !== "traverse") {
+          title.closest(".card").scrollIntoView({ block: "center", behavior: "instant" });
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest?.("a.work__back");
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const previous = window.navigation?.entries()[navigation.currentEntry.index - 1];
+        if (!previous?.url) return;
+        const url = new URL(previous.url);
+        if (url.origin !== location.origin || url.pathname !== new URL(link.href).pathname) return;
+        event.preventDefault();
+        history.back();
+      });
+    })();
+  </script>
 </head>

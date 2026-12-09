@@ -1,0 +1,137 @@
+.work {
+  display: grid;
+  gap: var(--size-7);
+  padding-block: var(--size-5) var(--size-9);
+}
+
+.work__main {
+  display: grid;
+  gap: var(--size-7);
+}
+
+@media (width >= 60rem) {
+  .work__main {
+    grid-template-columns: minmax(var(--size-13), 1fr) minmax(0, var(--size-content-3));
+    align-items: start;
+  }
+
+  .work__header {
+    position: sticky;
+    inset-block-start: var(--size-5);
+  }
+}
+
+.work__header {
+  display: grid;
+  gap: var(--size-4);
+}
+
+.work__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  justify-self: start;
+  font-size: var(--type-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-quick-2) var(--ease-2);
+
+  &:visited {
+    color: var(--text-secondary);
+  }
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  svg {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    margin-inline-start: -0.3em;
+  }
+}
+
+.work__title {
+  view-transition-name: work-title;
+  font-size: var(--type-title);
+  line-height: var(--font-lineheight-1);
+  text-wrap: balance;
+}
+
+.work__date {
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.work__tagline {
+  font-size: var(--type-body);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.work__group {
+  font-size: var(--type-small);
+}
+
+.work__label {
+  font-size: inherit;
+  font-weight: inherit;
+  margin-block-end: var(--size-1);
+}
+
+.work__list {
+  padding: 0;
+  list-style: none;
+}
+
+.work__external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+
+  svg {
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    flex-shrink: 0;
+  }
+}
+
+.work {
+  --stagger-offset: 9;
+}
+
+.work__header {
+  --stagger-offset: 0;
+}
+
+.work__intro {
+  --stagger-offset: 1;
+}
+
+.work__group--tools {
+  --stagger-offset: 4;
+}
+
+.work__group--links {
+  --stagger-offset: 6;
+}
+
+.work__group--press {
+  --stagger-offset: 8;
+}
+
+.work__body {
+  --stagger-offset: 4;
+}
+
+.work__media {
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--ui-bg);
+
+  > * {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+}

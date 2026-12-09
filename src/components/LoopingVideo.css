@@ -1,0 +1,54 @@
+.looping-video {
+  position: relative;
+  display: block;
+
+  > video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.looping-video__toggle {
+  position: absolute;
+  inset-block-end: var(--size-2);
+  inset-inline-end: var(--size-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-6);
+  block-size: var(--size-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: oklch(0 0 0 / 0.55);
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--duration-quick-2) var(--ease-2);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: var(--border-size-2) solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  svg {
+    grid-area: 1 / 1;
+    inline-size: 55%;
+    block-size: 55%;
+  }
+}
+
+.looping-video__pause,
+.looping-video[data-playing] .looping-video__play {
+  display: none;
+}
+
+.looping-video[data-playing] .looping-video__pause {
+  display: block;
+}

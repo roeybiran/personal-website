@@ -12,6 +12,28 @@
   navigation: auto;
 }
 
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-group(work-title) {
+  animation-duration: var(--duration-gentle-2);
+  animation-timing-function: var(--ease-out-3);
+}
+
+::view-transition-old(work-title),
+::view-transition-new(work-title) {
+  block-size: 100%;
+  inline-size: auto;
+  object-fit: none;
+  object-position: left top;
+}
+
 .constrained {
   max-width: var(--size-lg);
   margin-inline: auto;
@@ -25,14 +47,18 @@
 }
 
 :root,
-html,
-body {
+html {
   block-size: 100%;
+}
+
+body {
+  min-block-size: 100%;
 }
 
 body {
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
@@ -40,18 +66,18 @@ body {
 }
 
 :where(h1) {
-  font-size: var(--font-size-6);
+  font-size: var(--type-display);
   max-inline-size: var(--size-header-1);
   line-height: var(--font-lineheight-1);
 }
 
 :where(h2) {
-  font-size: var(--font-size-4);
+  font-size: var(--type-title);
   max-inline-size: var(--size-header-2);
 }
 
 :where(h3) {
-  font-size: var(--font-size-4);
+  font-size: var(--type-heading);
 }
 
 :where(h3, h4, h5, h6) {
