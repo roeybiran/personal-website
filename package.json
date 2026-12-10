@@ -15,23 +15,24 @@
     "astro": "^7.4.14",
     "gsap": "^3.15.0",
     "lightningcss": "^1.32.0",
-    "open-props": "^1.7.23"
+    "open-props": "^1.7.23",
+    "smartypants": "^0.2.2"
   },
   "devDependencies": {
     "@eslint/css": "^1.1.0",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/parser": "^8.58.2",
-    "astro-eslint-parser": "^1.4.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "astro-eslint-parser": "^3.2.0",
     "browserslist-config-baseline": "^0.5.0",
     "cf": "^1.0.0",
     "eslint": "^10.2.1",
-    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.5.0",
     "stylelint": "^17.8.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-plugin-use-baseline": "^1.4.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.2"
+    "typescript-eslint": "^8.75.0"
   },
   "browserslist": [
     "extends browserslist-config-baseline"
