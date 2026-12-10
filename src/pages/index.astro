@@ -17,6 +17,7 @@ const items = (await getCollection("items")).sort(
   pageDescription={`${name}’s personal website`}
   currentURL={Astro.url.href}
   heading="Work"
+  videoToggle
 >
   <h1 class="sr-only">{name}</h1>
   <div class="page-front__content">

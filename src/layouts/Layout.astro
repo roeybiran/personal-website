@@ -12,9 +12,11 @@ interface Props {
   ogImage?: string;
   currentURL: string;
   heading?: string;
+  videoToggle?: boolean;
 }
 
-const { pageDescription, ogImage, currentURL, heading }: Props = Astro.props;
+const { pageDescription, ogImage, currentURL, heading, videoToggle = false }: Props =
+  Astro.props;
 const slug = extractSlug(currentURL) || "home";
 const bodyClass = `body--${slug}`;
 const mainClass = `main--${slug}`;
@@ -29,10 +31,12 @@ const mainClass = `main--${slug}`;
   />
   <body class={bodyClass}>
     <SiteHeader />
-    <div class="page-bar | constrained">
-      {heading && <h2 class="page-bar__title">{heading}</h2>}
-      <VideoToggle />
-    </div>
+    {(heading || videoToggle) && (
+      <div class="page-bar | constrained">
+        {heading && <h2 class="page-bar__title">{heading}</h2>}
+        {videoToggle && <VideoToggle />}
+      </div>
+    )}
     <main class={mainClass}>
       <slot />
     </main>

@@ -101,7 +101,3 @@ body {
 .page-bar .video-toggle {
   margin-inline-start: auto;
 }
-
-:root:not(:has(looping-video)) .page-bar:not(:has(.page-bar__title)) {
-  display: none;
-}

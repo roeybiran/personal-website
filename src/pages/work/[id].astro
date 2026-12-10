@@ -103,7 +103,7 @@ if (media.type === "video" && !videoSrc) {
 
     <div class="work__media">
       {media.type === "video" && (
-        <LoopingVideo src={videoSrc!} poster={media.poster} lazy />
+        <LoopingVideo src={videoSrc!} poster={media.poster} lazy controls />
       )}
       {media.type === "image" && (
         <Image src={media.src} alt={title} loading="lazy" />

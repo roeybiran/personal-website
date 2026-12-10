@@ -8,3 +8,39 @@
     block-size: 100%;
   }
 }
+
+.looping-video__toggle {
+  position: absolute;
+  inset-block-end: var(--size-2);
+  inset-inline-end: var(--size-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-6);
+  block-size: var(--size-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: oklch(0% 0 0deg / 55%);
+  color: white;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--border-size-2) solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  svg {
+    inline-size: 50%;
+    block-size: 50%;
+  }
+}
+
+.looping-video__play,
+.looping-video[data-paused] .looping-video__pause {
+  display: none;
+}
+
+.looping-video[data-paused] .looping-video__play {
+  display: block;
+}

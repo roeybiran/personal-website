@@ -7,10 +7,11 @@ export interface Props {
   src: string;
   poster: ImageMetadata;
   lazy?: boolean;
+  controls?: boolean;
   class?: string;
 }
 
-const { src, poster, lazy = false, class: className } = Astro.props;
+const { src, poster, lazy = false, controls = false, class: className } = Astro.props;
 const posterImage = await getImage({ src: poster, width: 1440, format: "webp" });
 ---
 
@@ -27,6 +28,16 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
     loop
     playsinline
   ></video>
+  {controls && (
+    <button class="looping-video__toggle" type="button" aria-label="Pause video">
+      <svg class="looping-video__play" viewBox="0 0 15 15" aria-hidden="true">
+        <path d="M4 2.5v10l8.5-5z" fill="currentColor"></path>
+      </svg>
+      <svg class="looping-video__pause" viewBox="0 0 15 15" aria-hidden="true">
+        <path d="M4 2.5h2.5v10H4zM8.5 2.5H11v10H8.5z" fill="currentColor"></path>
+      </svg>
+    </button>
+  )}
 </looping-video>
 
 <script>
@@ -39,11 +50,25 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
 
   class LoopingVideo extends HTMLElement {
     #visible = false;
+    #userPaused: boolean | null = null;
     #observer?: IntersectionObserver;
 
     get #video() {
       return this.querySelector("video")!;
     }
+
+    get #toggle() {
+      return this.querySelector<HTMLButtonElement>(".looping-video__toggle");
+    }
+
+    get #paused() {
+      return this.#userPaused ?? videosPaused();
+    }
+
+    #onToggle = () => {
+      this.#userPaused = !this.#paused;
+      this.#update();
+    };
 
     connectedCallback() {
       this.#observer = new IntersectionObserver(([entry]) => {
@@ -51,18 +76,23 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
         this.#update();
       });
       this.#observer.observe(this);
+      this.#toggle?.addEventListener("click", this.#onToggle);
       reducedMotion.addEventListener("change", this.#update);
       document.addEventListener("videos-paused-change", this.#update);
     }
 
     disconnectedCallback() {
       this.#observer?.disconnect();
+      this.#toggle?.removeEventListener("click", this.#onToggle);
       reducedMotion.removeEventListener("change", this.#update);
       document.removeEventListener("videos-paused-change", this.#update);
     }
 
     #update = () => {
-      if (this.#visible && !videosPaused()) {
+      const paused = this.#paused;
+      this.toggleAttribute("data-paused", paused);
+      this.#toggle?.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+      if (this.#visible && !paused) {
         this.#video.play().catch(() => {});
       } else {
         this.#video.pause();
