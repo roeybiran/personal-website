@@ -129,7 +129,7 @@
   border-radius: var(--card-radius);
   background: var(--ui-bg);
 
-  > * {
+  > :not(script) {
     display: block;
     inline-size: 100%;
     block-size: auto;
