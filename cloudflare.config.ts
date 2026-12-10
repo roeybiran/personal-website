@@ -13,5 +13,6 @@ export default defineConfig({
 		observability: {
 			enabled: true,
 		},
+		previewUrls: true,
 	},
 });
