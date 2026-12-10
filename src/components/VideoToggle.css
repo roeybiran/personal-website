@@ -1,0 +1,25 @@
+.video-toggle {
+  &:focus-visible {
+    outline: var(--border-size-2) solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  svg {
+    inline-size: var(--font-size-0);
+    block-size: var(--font-size-0);
+  }
+}
+
+.video-toggle__pause,
+.video-toggle[data-paused] .video-toggle__play {
+  display: block;
+}
+
+.video-toggle__play,
+.video-toggle[data-paused] .video-toggle__pause {
+  display: none;
+}
+
+:root:not(:has(looping-video)) .video-toggle {
+  display: none;
+}

@@ -26,7 +26,6 @@
 .site-header__name:visited {
   text-decoration: none;
   color: var(--text-primary);
-  font-weight: var(--bold);
 }
 
 .site-header__name,

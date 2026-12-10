@@ -1,0 +1,37 @@
+---
+import "./VideoToggle.css";
+---
+
+<button class="video-toggle | button button--rounded" type="button" aria-label="Pause videos">
+  <svg class="video-toggle__play" viewBox="0 0 15 15" aria-hidden="true">
+    <path d="M4 2.5v10l8.5-5z" fill="currentColor"></path>
+  </svg>
+  <svg class="video-toggle__pause" viewBox="0 0 15 15" aria-hidden="true">
+    <path d="M4 2.5h2.5v10H4zM8.5 2.5H11v10H8.5z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = "videos-paused";
+    const toggle = document.querySelector(".video-toggle");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const paused = () => {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored === null ? reducedMotion.matches : stored === "true";
+    };
+    const render = () => {
+      const isPaused = paused();
+      toggle.toggleAttribute("data-paused", isPaused);
+      toggle.setAttribute("aria-label", isPaused ? "Play videos" : "Pause videos");
+    };
+
+    render();
+    reducedMotion.addEventListener("change", render);
+    toggle.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, String(!paused()));
+      render();
+      document.dispatchEvent(new Event("videos-paused-change"));
+    });
+  })();
+</script>

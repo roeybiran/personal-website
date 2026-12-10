@@ -4,15 +4,17 @@ import LazyImageSkeletons from "../components/LazyImageSkeletons.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteHead from "../components/SiteHead.astro";
+import VideoToggle from "../components/VideoToggle.astro";
 import { extractSlug } from "../utils/extractSlug";
 
 interface Props {
   pageDescription: string;
   ogImage?: string;
   currentURL: string;
+  heading?: string;
 }
 
-const { pageDescription, ogImage, currentURL }: Props = Astro.props;
+const { pageDescription, ogImage, currentURL, heading }: Props = Astro.props;
 const slug = extractSlug(currentURL) || "home";
 const bodyClass = `body--${slug}`;
 const mainClass = `main--${slug}`;
@@ -27,6 +29,10 @@ const mainClass = `main--${slug}`;
   />
   <body class={bodyClass}>
     <SiteHeader />
+    <div class="page-bar | constrained">
+      {heading && <h2 class="page-bar__title">{heading}</h2>}
+      <VideoToggle />
+    </div>
     <main class={mainClass}>
       <slot />
     </main>

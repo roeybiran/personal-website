@@ -65,7 +65,7 @@
 
 .work__tagline {
   font-size: var(--type-body);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-wrap: pretty;
 }
 

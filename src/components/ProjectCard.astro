@@ -14,9 +14,14 @@ export interface Props {
 const { id, data, href, lazy = false } = Astro.props;
 const { title, type, date, media } = data;
 
-const titleEndLength = Math.min(5, Math.floor(title.length / 2));
-const titleStart = title.slice(0, title.length - titleEndLength);
-const titleEnd = title.slice(title.length - titleEndLength);
+const typeLabels: Record<ItemData["type"], string> = {
+  app: "macOS App",
+  web: "Web",
+  interaction: "Interaction",
+  game: "Game",
+  icon: "App Icon",
+};
+
 const dateString = date.toLocaleDateString("en-US", {
   month: "short",
   year: "numeric",
@@ -38,11 +43,6 @@ if (media.type === "video" && !videoSrc) {
 ---
 
 <article id={id} class="card" data-type={type} aria-label={title}>
-  {href && (
-    <a class="card__link" href={href}>
-      <span class="sr-only">Read about {title}</span>
-    </a>
-  )}
   <div class="card__media">
     {media.type === "video" && (
       <LoopingVideo
@@ -62,22 +62,14 @@ if (media.type === "video" && !videoSrc) {
     )}
   </div>
   <footer class="card__caption">
-    <h3 class="card__caption-title">
-      <span class="card__caption-title-start"><span>{titleStart}</span></span>
-      <span class="card__caption-title-end">{titleEnd}</span>
-    </h3>
-    <time class="card__date" datetime={date.toISOString()}>{dateString}</time>
+    <h3 class="card__caption-title">{title}</h3>
+    <p class="card__meta">
+      {typeLabels[type]} · <time datetime={date.toISOString()}>{dateString}</time>
+    </p>
+    {href && (
+      <a class="card__link" href={href}>
+        Read more<span class="sr-only"> about {title}</span>
+      </a>
+    )}
   </footer>
 </article>
-
-<script>
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) {
-      target.classList.toggle("is-truncated", target.scrollWidth > target.clientWidth);
-    }
-  });
-
-  for (const start of document.querySelectorAll(".card__caption-title-start")) {
-    observer.observe(start);
-  }
-</script>

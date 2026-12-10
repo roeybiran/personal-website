@@ -83,3 +83,25 @@ body {
 :where(h3, h4, h5, h6) {
   max-inline-size: var(--size-header-3);
 }
+
+.page-bar {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding: var(--size-2) var(--space) 0;
+}
+
+.page-bar__title {
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-5);
+}
+
+.page-bar .video-toggle {
+  margin-inline-start: auto;
+}
+
+:root:not(:has(looping-video)) .page-bar:not(:has(.page-bar__title)) {
+  display: none;
+}
