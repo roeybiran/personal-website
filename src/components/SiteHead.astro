@@ -13,6 +13,10 @@ const { pageDescription, ogImage = defaultOgImage.src, currentURL }: Props =
 const name = "Roey Biran";
 const tagline = "Design Engineer";
 const siteTitle = `${name} — ${tagline}`;
+const speculationRules = {
+  prefetch: [{ where: { href_matches: "/*" }, eagerness: "eager" }],
+  prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+};
 
 const { protocol, hostname, port } = new URL(currentURL);
 const ogImageUrl = new URL(
@@ -46,6 +50,10 @@ const ogImageUrl = new URL(
   <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="generator" content={Astro.generator} />
+
+  <link rel="expect" href="#main" blocking="render" />
+
+  <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
 
   <script is:inline>
     (() => {

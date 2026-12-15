@@ -12,6 +12,12 @@
   navigation: auto;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 ::view-transition-group(site-header),
 ::view-transition-new(site-header) {
   animation: none;
