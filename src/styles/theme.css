@@ -124,7 +124,8 @@
   --border-subtle: var(--border-color-subtle) solid var(--border-width);
   --border-subtle-alpha: var(--border-color-subtle-alpha) solid
     var(--border-width);
-  --card-radius: var(--radius-1);
+  --card-radius: var(--radius-2);
+  --ratio-mac-screen: 16 / 10;
   --card-shadow: var(--shadow-2);
 
   --app-bg: var(--gray-1);

@@ -1,6 +1,6 @@
 .main--home {
   .projects-grid {
-    --grid-item-min: min(var(--size-content-1), (100vi - 3 * var(--space)) / 2);
+    --grid-item-min: var(--size-13);
     --grid-fit: auto-fill;
 
     gap: var(--space);

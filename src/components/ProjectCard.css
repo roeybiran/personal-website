@@ -29,7 +29,7 @@
 
 .card__media {
   display: grid;
-  aspect-ratio: 1;
+  aspect-ratio: var(--ratio-mac-screen);
   contain: size;
   overflow: clip;
   border-radius: var(--card-radius);
