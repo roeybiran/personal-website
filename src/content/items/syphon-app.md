@@ -8,6 +8,6 @@ media:
   src: ../item-media/syphon-window.png
 links:
   - label: Visit
-    url: https://syphonapp.com
+    url: https://syphon.roeybiran.com
     kind: site
 ---

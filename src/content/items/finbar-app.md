@@ -8,6 +8,6 @@ media:
   src: ../item-media/finbar-window.png
 links:
   - label: Visit
-    url: https://finbarapp.com
+    url: https://finbar.roeybiran.com
     kind: site
 ---
