@@ -85,6 +85,11 @@
   }
 }
 
+.card[id="dialogsplus"] .card__media > .card__image {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .card__caption {
   display: grid;
   align-content: start;
