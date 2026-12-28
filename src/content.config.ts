@@ -45,11 +45,15 @@ const metadata = z.strictObject({
   title: prose,
   tagline: prose.optional(),
   date: z.date(),
+  visible: z.boolean(),
+  order: z.int().positive().optional(),
   status: itemStatus.default("active"),
   stack: stack.default([]),
   responsibilities: responsibilities.default([]),
   links: z.array(link).default([]),
-  press: z.array(link.omit({ kind: true })).default([]),
+  press: z
+    .array(link.omit({ kind: true }).extend({ visible: z.boolean() }))
+    .default([]),
 });
 
 const items = defineCollection({

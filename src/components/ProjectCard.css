@@ -11,8 +11,11 @@
 }
 
 .card__link {
-  justify-self: start;
-  font-size: var(--type-small);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 
   &::after {
     content: "";
@@ -22,8 +25,13 @@
   }
 
   &:focus-visible {
-    outline: var(--border-size-2) solid var(--text-primary);
-    outline-offset: 2px;
+    outline: none;
+
+    &::after {
+      border-radius: var(--card-radius);
+      outline: var(--border-size-2) solid var(--text-primary);
+      outline-offset: var(--border-size-2);
+    }
   }
 }
 

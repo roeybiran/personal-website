@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+import { hasProjectPage, projectPageURL } from "../utils/projectPage";
+
+interface Props {
+  items: CollectionEntry<"items">[];
+  compact?: boolean;
+  eager?: number;
+}
+
+const { items, compact = false, eager = 0 }: Props = Astro.props;
+---
+
+<ul
+  class:list={[
+    "projects-grid | grid constrained padded stagger",
+    { "projects-grid--compact": compact },
+  ]}
+>
+  {items.map((entry, index) => (
+    <li class="projects-grid__item">
+      <ProjectCard
+        id={entry.id}
+        data={entry.data}
+        href={hasProjectPage(entry) ? projectPageURL(entry.id) : undefined}
+        lazy={index >= eager}
+        compact={compact}
+      />
+    </li>
+  ))}
+</ul>

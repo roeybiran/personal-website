@@ -2,6 +2,7 @@
 type: interaction
 title: License Unlock
 date: 2024-08-01
+visible: true
 media:
   type: video
   poster: ../item-media/license-unlock-poster.jpg

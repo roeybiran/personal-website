@@ -2,6 +2,7 @@
 type: web
 title: Great Danes
 date: 2021-07-21
+visible: true
 tagline: A digital archive of mid-century design masterpieces from Denmark (B. Design graduation project).
 media:
   type: video

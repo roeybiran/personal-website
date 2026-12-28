@@ -2,6 +2,7 @@
 type: web
 title: Let's Ski!
 date: 2020-10-06
+visible: true
 tagline: A ski lover's experiment in creative coding and big data parsing.
 media:
   type: video

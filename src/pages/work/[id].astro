@@ -16,7 +16,8 @@ export const getStaticPaths = (async () => {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, tagline, date, media, stack, links, press } = entry.data;
+const { title, tagline, date, media, stack, links } = entry.data;
+const press = entry.data.press.filter(({ visible }) => visible);
 
 const dateString = date.toLocaleDateString("en-US", {
   month: "long",

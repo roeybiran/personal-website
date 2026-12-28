@@ -1,16 +1,18 @@
 ---
 import SiteLayout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import ProjectCard from "../components/ProjectCard.astro";
-import { hasProjectPage, projectPageURL } from "../utils/projectPage";
+import ProjectGrid from "../components/ProjectGrid.astro";
 import "../styles/pages/index.css";
 
 const name = "Roey Biran";
-const items = (await getCollection("items")).sort(
+const items = (await getCollection("items", ({ data }) => data.visible)).sort(
   (a, b) =>
+    (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER) ||
     b.data.date.getTime() - a.data.date.getTime() ||
     a.id.localeCompare(b.id),
 );
+const work = items.filter(({ data }) => data.type !== "interaction");
+const playground = items.filter(({ data }) => data.type === "interaction");
 ---
 
 <SiteLayout
@@ -20,18 +22,11 @@ const items = (await getCollection("items")).sort(
   videoToggle
 >
   <h1 class="sr-only">{name}</h1>
-  <div class="page-front__content">
-    <ul class="projects-grid | grid constrained padded stagger">
-      {items.map((entry, index) => (
-        <li class="projects-grid__item">
-          <ProjectCard
-            id={entry.id}
-            data={entry.data}
-            href={hasProjectPage(entry) ? projectPageURL(entry.id) : undefined}
-            lazy={index >= 8}
-          />
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ProjectGrid items={work} eager={4} />
+  <section class="playground" aria-labelledby="playground-title">
+    <div class="page-bar | constrained">
+      <h2 id="playground-title" class="page-bar__title">Playground</h2>
+    </div>
+    <ProjectGrid items={playground} compact />
+  </section>
 </SiteLayout>

@@ -124,6 +124,17 @@
   --stagger-offset: 4;
 }
 
+.work__body p:has(> img) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--size-2);
+
+  > img {
+    inline-size: 100%;
+    block-size: auto;
+  }
+}
+
 .work__media {
   overflow: hidden;
   border-radius: var(--card-radius);
