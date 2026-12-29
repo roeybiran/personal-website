@@ -1,17 +1,21 @@
 .main--home {
   .projects-grid {
-    --grid-item-min: max(var(--size-14), (100% - var(--space)) / 2);
+    --column-gap: var(--size-6);
+    --row-gap: var(--size-8);
+    --grid-item-min: max(var(--size-14), (100% - var(--column-gap)) / 2);
     --grid-fit: auto-fill;
 
-    gap: var(--space);
+    gap: var(--row-gap) var(--column-gap);
     grid-auto-rows: auto;
     list-style: none;
   }
 
   .projects-grid--compact {
+    --column-gap: var(--size-5);
+    --row-gap: var(--size-7);
     --grid-item-min: max(
-      min(var(--size-12), (100% - var(--space)) / 2),
-      (100% - var(--space) * 2) / 3
+      min(var(--size-12), (100% - var(--column-gap)) / 2),
+      (100% - var(--column-gap) * 2) / 3
     );
 
     .card__caption-title {
@@ -24,7 +28,7 @@
   }
 
   .playground {
-    margin-block-start: var(--size-8);
+    margin-block-start: var(--size-9);
   }
 
   .projects-grid__item {

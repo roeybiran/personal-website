@@ -74,9 +74,15 @@ const items = defineCollection({
         poster: image(),
       }),
     ]);
+    const themedImage = z.strictObject({
+      light: image(),
+      dark: image().optional(),
+    });
     return metadata.extend({
       type: z.enum(["app", "web", "interaction", "game", "icon"]),
       media: cardMedia,
+      icon: themedImage.optional(),
+      cover: image().optional(),
     });
   },
 });

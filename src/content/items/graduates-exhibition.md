@@ -3,7 +3,8 @@ type: web
 title: Graduates Exhibition
 date: 2021-08-10
 visible: true
-tagline: The official website of my school’s department graduation exhibition.
+tagline: The official website of my school’s department graduation exhibition
+cover: ../item-media/graduates-exhibition-cover.jpg
 media:
   type: video
   poster: ../item-media/graduates-exhibition-poster.jpg

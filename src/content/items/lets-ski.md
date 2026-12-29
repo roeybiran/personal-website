@@ -3,7 +3,8 @@ type: web
 title: Let's Ski!
 date: 2020-10-06
 visible: true
-tagline: A ski lover's experiment in creative coding and big data parsing.
+tagline: A ski lover's experiment in creative coding and big data parsing
+cover: ../item-media/lets-ski-cover.jpg
 media:
   type: video
   poster: ../item-media/lets-ski-poster.jpg

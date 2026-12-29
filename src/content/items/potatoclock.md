@@ -3,7 +3,7 @@ type: game
 title: PotatO'Clock
 date: 2021-02-01
 visible: true
-tagline: Battle prolonged seating with the help of a friendly potato.
+tagline: Battle prolonged seating with the help of a friendly potato
 media:
   type: video
   poster: ../item-media/potatoclock-poster.jpg

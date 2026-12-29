@@ -3,8 +3,16 @@
   border-block-start: var(--border);
 }
 
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space);
+}
+
 .site-footer__links {
-  --cluster-space: var(--size-2);
+  --cluster-space: 0;
+  margin-inline-end: calc(var(--size-1) * -1);
   list-style: none;
 }
 
