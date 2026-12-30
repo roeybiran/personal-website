@@ -101,20 +101,38 @@
   text-overflow: ellipsis;
 }
 
-.card__tagline,
+.card__visit,
+.card__visit:visited {
+  color: var(--text-secondary);
+}
+
+.card__visit {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--type-small);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: var(--border-size-2) solid var(--text-primary);
+    outline-offset: var(--border-size-2);
+  }
+
+  > svg {
+    inline-size: var(--size-3);
+    block-size: var(--size-3);
+  }
+}
+
 .card__meta {
   grid-column: 1 / -1;
-}
-
-.card__tagline {
-  color: var(--text-secondary);
-  overflow: hidden;
-  font-size: var(--type-small);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.card__meta {
   font-size: var(--type-small);
   color: var(--text-secondary);
 }
