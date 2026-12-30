@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, tagline, date, media, stack, links } = entry.data;
+const { title, tagline, date, media, cover, stack, links } = entry.data;
 const press = entry.data.press.filter(({ visible }) => visible);
 
 const dateString = date.toLocaleDateString("en-US", {
@@ -40,7 +40,9 @@ if (media.type === "video" && !videoSrc) {
 ---
 
 <SiteLayout
+  pageTitle={title}
   pageDescription={tagline ?? title}
+  ogImage={cover ?? (media.type === "image" ? media.src : media.poster)}
   currentURL={Astro.url.href}
 >
   <article class="work | constrained padded stagger">

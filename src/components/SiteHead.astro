@@ -1,31 +1,29 @@
 ---
+import type { ComponentProps } from "astro/types";
+import { getImage } from "astro:assets";
 import avatar from "../assets/memoji.png";
-import defaultOgImage from "../assets/og.jpg";
+import SEO from "./SEO.astro";
 
-interface Props {
-  pageDescription: string;
-  ogImage?: string;
-  currentURL: string;
-}
+type Props = ComponentProps<typeof SEO>;
 
-const { pageDescription, ogImage = defaultOgImage.src, currentURL }: Props =
-  Astro.props;
-const name = "Roey Biran";
-const tagline = "Design Engineer";
-const siteTitle = `${name} — ${tagline}`;
+const favicon = await getImage({ src: avatar, width: 96, height: 96, format: "png" });
+const touchIcon = await getImage({
+  src: avatar,
+  width: 180,
+  height: 180,
+  format: "png",
+  background: "#ffffff",
+});
 const speculationRules = {
   prefetch: [{ where: { href_matches: "/*" }, eagerness: "eager" }],
   prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
 };
-
-const { protocol, hostname, port } = new URL(currentURL);
-const ogImageUrl = new URL(
-  ogImage,
-  `${protocol}//${hostname}${port ? `:${port}` : ""}`,
-);
 ---
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
   <style is:inline>
     @media (prefers-reduced-motion: no-preference) {
       @view-transition {
@@ -40,22 +38,10 @@ const ogImageUrl = new URL(
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
     rel="stylesheet"
   />
-  <link rel="icon" type="image/png" href={avatar.src} />
+  <link rel="icon" type="image/png" sizes="96x96" href={favicon.src} />
+  <link rel="apple-touch-icon" href={touchIcon.src} />
 
-  <title>{siteTitle}</title>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
-  <meta name="description" content={pageDescription} />
-
-  <meta property="og:title" content={siteTitle} />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content={ogImageUrl.toString()} />
-  <meta property="og:image:alt" content={pageDescription} />
-  <meta property="og:description" content={pageDescription} />
-  <meta property="og:url" content={currentURL} />
-
-  <meta name="twitter:card" content="summary_large_image" />
+  <SEO {...Astro.props} />
 
   <meta name="generator" content={Astro.generator} />
 
