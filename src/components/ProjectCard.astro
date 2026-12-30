@@ -68,7 +68,7 @@ if (media.type === "video" && !videoSrc) {
       <Image
         class="card__image"
         src={cover}
-        alt={`${title} website`}
+        alt={type === "web" ? `${title} website` : title}
         width={1440}
         quality={90}
         loading={lazy ? "lazy" : undefined}

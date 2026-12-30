@@ -8,6 +8,7 @@ media:
   type: video
   poster: ../item-media/potatoclock-poster.jpg
   src: ../item-media/potatoclock.mp4
+cover: ../item-media/potatoclock-cover.jpg
 responsibilities:
   - Code
   - Design

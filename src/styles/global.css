@@ -93,7 +93,3 @@ body {
   font-size: var(--type-body);
   font-weight: var(--font-weight-5);
 }
-
-.page-bar .video-toggle {
-  margin-inline-start: auto;
-}

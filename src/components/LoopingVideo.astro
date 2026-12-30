@@ -41,12 +41,7 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
 </looping-video>
 
 <script>
-  const STORAGE_KEY = "videos-paused";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const videosPaused = () => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === null ? reducedMotion.matches : stored === "true";
-  };
 
   class LoopingVideo extends HTMLElement {
     #visible = false;
@@ -62,7 +57,7 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
     }
 
     get #paused() {
-      return this.#userPaused ?? videosPaused();
+      return this.#userPaused ?? reducedMotion.matches;
     }
 
     #onToggle = () => {
@@ -78,14 +73,12 @@ const posterImage = await getImage({ src: poster, width: 1440, format: "webp" })
       this.#observer.observe(this);
       this.#toggle?.addEventListener("click", this.#onToggle);
       reducedMotion.addEventListener("change", this.#update);
-      document.addEventListener("videos-paused-change", this.#update);
     }
 
     disconnectedCallback() {
       this.#observer?.disconnect();
       this.#toggle?.removeEventListener("click", this.#onToggle);
       reducedMotion.removeEventListener("change", this.#update);
-      document.removeEventListener("videos-paused-change", this.#update);
     }
 
     #update = () => {

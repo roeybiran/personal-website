@@ -19,7 +19,6 @@ const playground = items.filter(({ data }) => data.type === "interaction");
   pageDescription={`${name}’s personal website`}
   currentURL={Astro.url.href}
   heading="Work"
-  videoToggle
 >
   <h1 class="sr-only">{name}</h1>
   <ProjectGrid items={work} eager={4} />

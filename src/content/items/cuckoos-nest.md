@@ -8,6 +8,7 @@ media:
   type: video
   poster: ../item-media/cuckoos-nest-poster.jpg
   src: ../item-media/cuckoos-nest.mp4
+cover: ../item-media/cuckoos-nest-cover.jpg
 responsibilities:
   - Code
   - Design
